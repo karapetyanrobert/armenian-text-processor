@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Հայերեն Առաջադրանքների Առանձնացում</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Modern CSS Variables */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            --secondary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --danger-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            --backdrop-blur: blur(20px);
+            
+            --text-primary: #ffffff;
+            --text-secondary: #e3f2fd;
+            --text-light: #ffffff;
+            --text-dark: #1e3c72;
+            
+            --border-radius: 20px;
+            --border-radius-sm: 15px;
+            --border-radius-lg: 25px;
+            
+                    --transition: all 0.2s ease-out;
+        --transition-fast: all 0.1s ease-out;
+        }
+
+        /* Modern Body Styles */
+        body {
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Static Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(30, 60, 114, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(42, 82, 152, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(79, 172, 254, 0.2) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* Main Container - Glassmorphism */
+        .main-container {
+            background: rgba(30, 60, 114, 0.25);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: var(--backdrop-blur);
+            -webkit-backdrop-filter: var(--backdrop-blur);
+            margin: 20px auto;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        /* Modern Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .header-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Office Planning Illustration */
+        .office-planning-illustration {
+            position: relative;
+            width: 300px;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+        }
+
+        /* Notebook */
+        .notebook {
+            position: absolute;
+            top: 30px;
+            left: 50px;
+            width: 120px;
+            height: 80px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .notebook-spiral {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 10px;
+            background: linear-gradient(90deg, #ccc 0%, #999 50%, #ccc 100%);
+            border-radius: 5px;
+        }
+
+        .notebook-content {
+            padding: 15px 10px 10px 10px;
+        }
+
+        .notebook-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .task-lines {
+            font-size: 10px;
+            color: #666;
+        }
+
+        .task-line {
+            margin-bottom: 3px;
+            line-height: 1.2;
+        }
+
+        /* Highlighter */
+        .highlighter {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 8px;
+            height: 40px;
+            background: linear-gradient(180deg, #ffeb3b 0%, #fdd835 100%);
+            border-radius: 4px;
+            transform: rotate(-15deg);
+        }
+
+        .highlighter::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+        }
+
+        /* Sticky Notes */
+        .sticky-notes {
+            position: absolute;
+            top: 70px;
+            left: 20px;
+        }
+
+        .sticky-note {
+            width: 25px;
+            height: 30px;
+            margin-bottom: 5px;
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .sticky-note.yellow {
+            background: #ffeb3b;
+        }
+
+        .sticky-note.pink {
+            background: #ff80ab;
+        }
+
+        /* Pencil */
+        .pencil {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 4px;
+            height: 50px;
+            background: linear-gradient(180deg, #8d6e63 0%, #6d4c41 100%);
+            border-radius: 2px;
+            transform: rotate(15deg);
+        }
+
+        .pencil::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #ff9800;
+            border-radius: 50%;
+        }
+
+        /* Paper Clips */
+        .paper-clips {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+        }
+
+        .paper-clip {
+            width: 20px;
+            height: 8px;
+            background: #333;
+            border-radius: 4px;
+            margin-bottom: 3px;
+            transform: rotate(45deg);
+        }
+
+        /* Thumbtack */
+        .thumbtack {
+            position: absolute;
+            top: 20px;
+            right: 80px;
+            width: 6px;
+            height: 8px;
+            background: #333;
+            border-radius: 3px;
+        }
+
+        .thumbtack::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+        }
+
+        /* Plant */
+        .plant {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            width: 20px;
+            height: 25px;
+        }
+
+        .plant::before {
+            content: '🌱';
+            font-size: 20px;
+        }
+
+        /* Smartphone */
+        .smartphone {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 30px;
+            height: 50px;
+            background: #333;
+            border-radius: 6px;
+            border: 2px solid #666;
+        }
+
+        .smartphone::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #666;
+            border-radius: 50%;
+        }
+
+        .smartphone::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: #666;
+            border-radius: 50%;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* Modern Input Section */
+        .input-section {
+            background: rgba(30, 60, 114, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: var(--backdrop-blur);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .input-section::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.05), transparent);
+            z-index: -1;
+        }
+
+        /* Modern Form Controls */
+        .form-control {
+            background: rgba(30, 60, 114, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-sm);
+            padding: 18px 20px;
+            font-size: 1rem;
+            color: var(--text-light);
+            transition: var(--transition);
+            backdrop-filter: var(--backdrop-blur);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            outline: none;
+            transform: scale(1.02);
+        }
+
+        /* Modern Buttons */
+        .btn {
+            border: none;
+            border-radius: var(--border-radius-sm);
+            padding: 15px 35px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-success {
+            background: var(--success-gradient);
+            color: white;
+            box-shadow: 0 8px 25px rgba(67, 233, 123, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(67, 233, 123, 0.4);
+        }
+
+        .btn-info {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
+        }
+
+        .btn-info:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-danger {
+            background: var(--danger-gradient);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 154, 158, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(255, 154, 158, 0.4);
+        }
+
+        /* Modern Voice and File Sections */
+        .voice-section, .file-upload-section {
+            background: rgba(30, 60, 114, 0.35);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-sm);
+            padding: 25px;
+            margin-bottom: 20px;
+            backdrop-filter: var(--backdrop-blur);
+            transition: var(--transition);
+        }
+
+        .voice-section:hover, .file-upload-section:hover {
+            background: rgba(30, 60, 114, 0.45);
+        }
+
+        .recording-status, .upload-status {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius-sm);
+            padding: 15px 20px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: var(--backdrop-blur);
+        }
+
+        /* Modern Task Cards */
+        .task-card {
+            background: rgba(30, 60, 114, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-sm);
+            padding: 25px;
+            margin-bottom: 20px;
+            backdrop-filter: var(--backdrop-blur);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .task-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-gradient);
+            transition: var(--transition);
+        }
+
+        .task-card:hover {
+            transform: translateY(-3px);
+            background: rgba(30, 60, 114, 0.5);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .task-card:hover::before {
+            width: 8px;
+        }
+
+        .priority-high::before { background: var(--danger-gradient); }
+        .priority-medium::before { background: var(--warning-gradient); }
+        .priority-low::before { background: var(--success-gradient); }
+
+        /* Modern Task Types */
+        .task-type {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            background: rgba(30, 60, 114, 0.6);
+            color: var(--text-light);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Modern Stats Section */
+        .stats-section {
+            background: rgba(30, 60, 114, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: var(--backdrop-blur);
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 25px;
+            background: rgba(30, 60, 114, 0.4);
+            border-radius: var(--border-radius-sm);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            background: rgba(30, 60, 114, 0.5);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        /* Modern Tabs */
+        .nav-tabs {
+            border: none;
+            margin-bottom: 25px;
+        }
+
+        .nav-tabs .nav-link {
+            background: rgba(30, 60, 114, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-sm) var(--border-radius-sm) 0 0;
+            color: var(--text-light);
+            font-weight: 600;
+            padding: 15px 25px;
+            margin-right: 5px;
+            transition: var(--transition);
+            backdrop-filter: var(--backdrop-blur);
+        }
+
+        .nav-tabs .nav-link:hover {
+            background: rgba(30, 60, 114, 0.5);
+        }
+
+        .nav-tabs .nav-link.active {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Modern Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 40px;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            opacity: 0.7;
+        }
+
+        /* Modern Alerts */
+        .alert {
+            background: rgba(30, 60, 114, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-sm);
+            padding: 20px 25px;
+            backdrop-filter: var(--backdrop-blur);
+            color: var(--text-light);
+        }
+
+        /* Modern Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            background: rgba(30, 60, 114, 0.4);
+            border-radius: var(--border-radius-sm);
+            backdrop-filter: var(--backdrop-blur);
+        }
+
+        .spinner-border {
+            width: 4rem;
+            height: 4rem;
+            border-width: 0.25em;
+        }
+
+        /* Performance Optimizations */
+        * {
+            will-change: auto;
+        }
+
+        .btn, .task-card, .stat-card, .nav-tabs .nav-link {
+            will-change: transform;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                margin: 10px;
+                padding: 25px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .header-text {
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .office-planning-illustration {
+                width: 250px;
+                height: 200px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-gradient);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-gradient);
+        }
+
+        /* Additional Modern Elements */
+        .time-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            background: rgba(30, 60, 114, 0.6);
+            color: var(--text-light);
+            margin-left: 10px;
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--glass-border);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .badge {
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(30, 60, 114, 0.6) !important;
+            color: var(--text-light) !important;
+            border: 1px solid var(--glass-border);
+        }
+
+        .recording-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--danger-gradient);
+            animation: pulse 1.5s infinite ease-in-out;
+            box-shadow: 0 0 10px rgba(255, 154, 158, 0.5);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.7;
+                box-shadow: 0 0 10px rgba(255, 154, 158, 0.5);
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+                box-shadow: 0 0 20px rgba(255, 154, 158, 0.8);
+            }
+            100% {
+                transform: scale(0.9);
+                opacity: 0.7;
+                box-shadow: 0 0 10px rgba(255, 154, 158, 0.5);
+            }
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.4);
+            transition: var(--transition);
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(180deg);
+            box-shadow: 0 15px 40px rgba(79, 172, 254, 0.6);
+        }
+
+        /* Task Card Enhancements */
+        .task-card h6 {
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .task-card .badge {
+            margin-right: 8px;
+            font-size: 0.75rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Enhanced Text Readability */
+        .task-card p, .task-card span {
+            color: var(--text-light);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Better Contrast for Small Text */
+        .form-text, .small, small {
+            color: rgba(255, 255, 255, 0.9) !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Form Text Enhancement */
+        .form-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        /* Button Group Enhancement */
+        .btn-group .btn {
+            margin-right: 5px;
+        }
+
+        .btn-group .btn:last-child {
+            margin-right: 0;
+        }
+
+        /* Tab Content Enhancement */
+        .tab-content {
+            background: rgba(30, 60, 114, 0.25);
+            border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) var(--border-radius-sm);
+            padding: 25px;
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--glass-border);
+            border-top: none;
+        }
+
+        /* Enhanced Input Groups */
+        .input-group .form-control {
+            border-right: none;
+        }
+
+        .input-group .btn {
+            border-left: none;
+            border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+        }
+
+        /* Better Button Contrast */
+        .btn-outline-secondary {
+            background: rgba(30, 60, 114, 0.4);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            backdrop-filter: var(--backdrop-blur);
+        }
+
+        .btn-outline-secondary:hover {
+            background: rgba(30, 60, 114, 0.6);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: var(--text-light);
+        }
+
+        /* Enhanced Section Headers */
+        .input-section h4, .stats-section h5, .tab-content h5 {
+            color: var(--text-light);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Better Tab Labels */
+        .nav-tabs .nav-link {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Enhanced Alerts */
+        .alert-success {
+            background: rgba(67, 233, 123, 0.3);
+            border-color: rgba(67, 233, 123, 0.4);
+            color: var(--text-light);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .alert-warning {
+            background: rgba(250, 112, 154, 0.3);
+            border-color: rgba(250, 112, 154, 0.4);
+            color: var(--text-light);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .alert-danger {
+            background: rgba(255, 154, 158, 0.3);
+            border-color: rgba(255, 154, 158, 0.4);
+            color: var(--text-light);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .alert-info {
+            background: rgba(79, 172, 254, 0.3);
+            border-color: rgba(79, 172, 254, 0.4);
+            color: var(--text-light);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Enhanced Empty State */
+        .empty-state h5 {
+            color: var(--text-light);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 600;
+        }
+
+        .empty-state p {
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Better Recording Status */
+        .recording-status span, .upload-status span {
+            color: var(--text-light);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-container">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-content">
+                    <div class="header-text">
+                        <h1><i class="fas fa-tasks"></i> Հայերեն Առաջադրանքների Առանձնացում</h1>
+                        <p>Ձայնագրությունից կամ տեքստից ավտոմատ կերպով առանձնացրեք առաջադրանքները</p>
+                    </div>
+                    <div class="header-image">
+                        <div class="office-planning-illustration">
+                            <div class="notebook">
+                                <div class="notebook-spiral"></div>
+                                <div class="notebook-content">
+                                    <div class="notebook-title">To Do</div>
+                                    <div class="task-lines">
+                                        <div class="task-line">☐ ________________</div>
+                                        <div class="task-line">☐ ________________</div>
+                                        <div class="task-line">☐ ________________</div>
+                                        <div class="task-line">☐ ________________</div>
+                                        <div class="task-line">☐ ________________</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="highlighter"></div>
+                            <div class="sticky-notes">
+                                <div class="sticky-note yellow"></div>
+                                <div class="sticky-note pink"></div>
+                            </div>
+                            <div class="pencil"></div>
+                            <div class="paper-clips">
+                                <div class="paper-clip"></div>
+                                <div class="paper-clip"></div>
+                            </div>
+                            <div class="thumbtack"></div>
+                            <div class="plant"></div>
+                            <div class="smartphone"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <h4><i class="fas fa-edit"></i> Մուտքագրեք հայերեն տեքստ կամ ձայնագրեք</h4>
+                
+                <!-- Voice Recording Section -->
+                <div class="voice-section mb-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <button class="btn btn-success w-100" id="recordButton" onclick="toggleRecording()">
+                                <i class="fas fa-microphone"></i> <span id="recordButtonText">Սկսել ձայնագրությունը</span>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="recording-status" id="recordingStatus" style="display: none;">
+                                <div class="d-flex align-items-center">
+                                    <div class="recording-indicator"></div>
+                                    <span class="ms-2">Ձայնագրվում է... <span id="recordingTime">0:00</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- File Upload Section -->
+                <div class="file-upload-section mb-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <input type="file" class="form-control" id="audioFileInput" accept="audio/*" onchange="handleFileUpload(event)" style="display: none;">
+                                <button class="btn btn-info w-100" onclick="document.getElementById('audioFileInput').click()">
+                                    <i class="fas fa-upload"></i> Ընտրել ձայնագրություն
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="upload-status" id="uploadStatus" style="display: none;">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-spinner fa-spin text-info me-2"></i>
+                                    <span>Ձայնագրությունը մշակվում է...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <small class="form-text text-muted mt-2 d-block">
+                        <i class="fas fa-info-circle"></i> 
+                        Կարող եք վերբեռնել WAV, MP3, M4A կամ այլ ձայնային ֆայլեր
+                    </small>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-9">
+                        <textarea class="form-control" id="armenianText" rows="4" 
+                                placeholder="Մուտքագրեք հայերեն տեքստ այստեղ կամ օգտագործեք ձայնագրությունը... (օրինակ: Ես այսօր ունեմ 3 կարևոր առաջադրանք առաջինը պետք է անեմ մաթեմաթիկան իսկ դրանից հետո ֆիզիկան)"></textarea>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button class="btn btn-primary w-100" onclick="extractTasks()">
+                            <i class="fas fa-magic"></i> Առանձնացնել
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Example Text Button -->
+                <div class="mt-3">
+                    <button class="btn btn-outline-secondary btn-sm" onclick="loadExampleText()">
+                        <i class="fas fa-lightbulb"></i> Բեռնել օրինակ տեքստ
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Բեռնվում է...</span>
+                </div>
+                <p class="mt-2">Առանձնացվում են առաջադրանքները...</p>
+            </div>
+
+            <!-- Alerts -->
+            <div id="alerts"></div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <h5><i class="fas fa-chart-bar"></i> Վիճակագրություն</h5>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalTasks">0</div>
+                            <div class="stat-label">Ընդհանուր առաջադրանքներ</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-number" id="highPriority">0</div>
+                            <div class="stat-label">Բարձր առաջնահերթություն</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-number" id="todayTasks">0</div>
+                            <div class="stat-label">Այսօր</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-number" id="weekTasks">0</div>
+                            <div class="stat-label">Այս շաբաթ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <ul class="nav nav-tabs tabs-nav" id="taskTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all" type="button" role="tab">
+                        <i class="fas fa-list"></i> Բոլոր առաջադրանքները
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="priority-tab" data-bs-toggle="tab" data-bs-target="#priority" type="button" role="tab">
+                        <i class="fas fa-sort-amount-up"></i> Ըստ առաջնահերթության
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="time-tab" data-bs-toggle="tab" data-bs-target="#time" type="button" role="tab">
+                        <i class="fas fa-clock"></i> Ըստ ժամանակի
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="taskTabContent">
+                <!-- All Tasks Tab -->
+                <div class="tab-pane fade show active" id="all" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5><i class="fas fa-tasks"></i> Բոլոր առաջադրանքները</h5>
+                        <button class="btn btn-danger btn-sm" onclick="clearAllTasks()">
+                            <i class="fas fa-trash"></i> Ջնջել բոլորը
+                        </button>
+                    </div>
+                    <div id="allTasksList"></div>
+                </div>
+
+                <!-- Priority Tab -->
+                <div class="tab-pane fade" id="priority" role="tabpanel">
+                    <h5><i class="fas fa-sort-amount-up"></i> Առաջադրանքները ըստ առաջնահերթության</h5>
+                    <div id="priorityTasksList"></div>
+                </div>
+
+                <!-- Time Tab -->
+                <div class="tab-pane fade" id="time" role="tabpanel">
+                    <h5><i class="fas fa-clock"></i> Առաջադրանքները ըստ ժամանակի</h5>
+                    <div id="timeTasksList"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Action Button -->
+        <div class="fab" onclick="scrollToTop()" title="Վերադառնալ վերև">
+            <i class="fas fa-arrow-up"></i>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Global variables
+        let currentTasks = [];
+        let recognition = null;
+        let isRecording = false;
+        let recordingStartTime = null;
+        let recordingInterval = null;
+
+        // Load tasks on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTasks();
+            initializeSpeechRecognition();
+        });
+
+        // Extract tasks from text
+        async function extractTasks() {
+            const text = document.getElementById('armenianText').value.trim();
+            
+            if (!text) {
+                showAlert('Խնդրում ենք մուտքագրել տեքստ կամ ձայնագրել', 'warning');
+                return;
+            }
+
+            showLoading(true);
+            
+            try {
+                const response = await fetch('/extract_tasks', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ text: text })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert(data.message, 'success');
+                    document.getElementById('armenianText').value = '';
+                    loadTasks();
+                } else {
+                    showAlert(data.error, 'danger');
+                }
+            } catch (error) {
+                showAlert('Սխալ առաջադրանքները առանձնացնելիս', 'danger');
+                console.error('Error:', error);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Load all tasks
+        async function loadTasks() {
+            try {
+                const response = await fetch('/get_tasks');
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentTasks = data.tasks;
+                    updateStats();
+                    displayAllTasks();
+                    displayPriorityTasks();
+                    displayTimeTasks();
+                }
+            } catch (error) {
+                console.error('Error loading tasks:', error);
+            }
+        }
+
+        // Display all tasks
+        function displayAllTasks() {
+            const container = document.getElementById('allTasksList');
+            
+            if (currentTasks.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h5>Առաջադրանքներ չկան</h5>
+                        <p>Մուտքագրեք հայերեն տեքստ առաջադրանքները առանձնացնելու համար</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = currentTasks.map(task => createTaskCard(task)).join('');
+        }
+
+        // Display tasks by priority
+        function displayPriorityTasks() {
+            const container = document.getElementById('priorityTasksList');
+            const priorityGroups = groupTasksByPriority();
+            
+            if (Object.keys(priorityGroups).length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-sort-amount-up"></i>
+                        <h5>Առաջադրանքներ չկան</h5>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            for (const [priority, tasks] of Object.entries(priorityGroups)) {
+                html += `
+                    <div class="mb-4">
+                        <h6 class="text-muted mb-3">
+                            <i class="fas fa-flag"></i> ${getPriorityLabel(priority)}
+                        </h6>
+                        ${tasks.map(task => createTaskCard(task)).join('')}
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        // Display tasks by time
+        function displayTimeTasks() {
+            const container = document.getElementById('timeTasksList');
+            const timeGroups = groupTasksByTime();
+            
+            if (Object.keys(timeGroups).length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-clock"></i>
+                        <h5>Առաջադրանքներ չկան</h5>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            for (const [timeCategory, tasks] of Object.entries(timeGroups)) {
+                html += `
+                    <div class="mb-4">
+                        <h6 class="text-muted mb-3">
+                            <i class="fas fa-calendar"></i> ${timeCategory}
+                        </h6>
+                        ${tasks.map(task => createTaskCard(task)).join('')}
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        // Create task card HTML
+        function createTaskCard(task) {
+            const priorityClass = getPriorityClass(task.priority);
+            const taskTypeClass = getTaskTypeClass(task.task_type);
+            
+            return `
+                <div class="task-card ${priorityClass}">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <span class="task-type ${taskTypeClass}">${getTaskTypeLabel(task.task_type)}</span>
+                            <h6 class="mb-2">${task.description}</h6>
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-${getPriorityBadgeColor(task.priority)} me-2">
+                                    ${getPriorityLabel(task.priority)}
+                                </span>
+                                <span class="time-badge">
+                                    <i class="fas fa-clock"></i> ${task.time_category}
+                                </span>
+                            </div>
+                        </div>
+                        <button class="btn btn-danger btn-sm" onclick="deleteTask(${task.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+        }
+
+        // Group tasks by priority
+        function groupTasksByPriority() {
+            const groups = {};
+            currentTasks.forEach(task => {
+                const priority = task.priority || 'Medium';
+                if (!groups[priority]) groups[priority] = [];
+                groups[priority].push(task);
+            });
+            return groups;
+        }
+
+        // Group tasks by time
+        function groupTasksByTime() {
+            const groups = {};
+            currentTasks.forEach(task => {
+                const timeCategory = task.time_category || 'No specific time';
+                if (!groups[timeCategory]) groups[timeCategory] = [];
+                groups[timeCategory].push(task);
+            });
+            return groups;
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('totalTasks').textContent = currentTasks.length;
+            
+            const highPriority = currentTasks.filter(task => task.priority === 'High').length;
+            document.getElementById('highPriority').textContent = highPriority;
+            
+            const todayTasks = currentTasks.filter(task => 
+                task.time_category && task.time_category.includes('այսօր')
+            ).length;
+            document.getElementById('todayTasks').textContent = todayTasks;
+            
+            const weekTasks = currentTasks.filter(task => 
+                task.time_category && (task.time_category.includes('շաբաթ') || task.time_category.includes('այսօր'))
+            ).length;
+            document.getElementById('weekTasks').textContent = weekTasks;
+        }
+
+        // Delete task
+        async function deleteTask(taskId) {
+            if (!confirm('Դուք վստա՞հ եք, որ ուզում եք ջնջել այս առաջադրանքը:')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/delete_task/${taskId}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert(data.message, 'success');
+                    loadTasks();
+                } else {
+                    showAlert(data.error, 'danger');
+                }
+            } catch (error) {
+                showAlert('Սխալ առաջադրանքը ջնջելիս', 'danger');
+                console.error('Error:', error);
+            }
+        }
+
+        // Clear all tasks
+        async function clearAllTasks() {
+            if (!confirm('Դուք վստա՞հ եք, որ ուզում եք ջնջել բոլոր առաջադրանքները:')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/clear_tasks', {
+                    method: 'POST'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert(data.message, 'success');
+                    loadTasks();
+                } else {
+                    showAlert(data.error, 'danger');
+                }
+            } catch (error) {
+                showAlert('Սխալ առաջադրանքները ջնջելիս', 'danger');
+                console.error('Error:', error);
+            }
+        }
+
+        // Load example text
+        function loadExampleText() {
+            const exampleText = `Ես այսօր ունեմ 3 կարևոր առաջադրանք առաջինը պետք է անեմ մաթեմաթիկան իսկ դրանից հետո ֆիզիկան իսկ վերջում անգլերեն իսկ վաղը պետք է գնամ տատիկիս տուն մեկ շաբաթ անց պետք է քնության լինեմ իսկ ընդհանրապես պլանավորում եմ հաջորդ տարի ամռանը հանգստանալ`;
+            document.getElementById('armenianText').value = exampleText;
+        }
+
+        // Show/hide loading
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        // Show alert
+        function showAlert(message, type) {
+            const alertsContainer = document.getElementById('alerts');
+            const alertId = 'alert-' + Date.now();
+            
+            const alertHtml = `
+                <div class="alert alert-${type} alert-dismissible fade show" id="${alertId}" role="alert">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            alertsContainer.innerHTML = alertHtml;
+            
+            // Auto-dismiss after 5 seconds
+            setTimeout(() => {
+                const alert = document.getElementById(alertId);
+                if (alert) {
+                    alert.remove();
+                }
+            }, 5000);
+        }
+
+        // Helper functions
+        function getPriorityClass(priority) {
+            switch (priority) {
+                case 'High': return 'priority-high';
+                case 'Medium': return 'priority-medium';
+                case 'Low': return 'priority-low';
+                default: return '';
+            }
+        }
+
+        function getPriorityBadgeColor(priority) {
+            switch (priority) {
+                case 'High': return 'danger';
+                case 'Medium': return 'warning';
+                case 'Low': return 'success';
+                default: return 'secondary';
+            }
+        }
+
+        function getPriorityLabel(priority) {
+            switch (priority) {
+                case 'High': return 'Բարձր';
+                case 'Medium': return 'Միջին';
+                case 'Low': return 'Ցածր';
+                default: return priority;
+            }
+        }
+
+        function getTaskTypeClass(taskType) {
+            switch (taskType) {
+                case 'study': return 'study';
+                case 'travel': return 'travel';
+                case 'rest': return 'rest';
+                default: return 'other';
+            }
+        }
+
+        function getTaskTypeLabel(taskType) {
+            switch (taskType) {
+                case 'study': return 'Ուսում';
+                case 'travel': return 'Ճանապարհորդություն';
+                case 'rest': return 'Հանգիստ';
+                default: return 'Այլ';
+            }
+        }
+
+        // Speech Recognition Functions
+        function initializeSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window) {
+                recognition = new webkitSpeechRecognition();
+                recognition.continuous = false; // Stop after one utterance
+                recognition.interimResults = false; // Only final results
+                recognition.lang = 'hy-AM'; // Armenian language
+
+                recognition.onstart = () => {
+                    isRecording = true;
+                    document.getElementById('recordButtonText').textContent = 'Փակել ձայնագրությունը';
+                    document.getElementById('recordButton').classList.remove('btn-success');
+                    document.getElementById('recordButton').classList.add('btn-danger');
+                    document.getElementById('recordingStatus').style.display = 'block';
+                    recordingStartTime = new Date();
+                    updateRecordingTime();
+                };
+
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('armenianText').value = transcript;
+                    showAlert('Ձայնագրությունը հաջողությամբ վերածվեց տեքստի', 'success');
+                };
+
+                recognition.onerror = (event) => {
+                    console.error('Speech recognition error:', event.error);
+                    showAlert('Ձայնագրությունը սխալ է աշխատելու', 'danger');
+                    stopRecording();
+                };
+
+                recognition.onend = () => {
+                    stopRecording();
+                };
+            } else {
+                showAlert('Ձայնագրությունը չի աշխատում ձեր համակարգի վրա', 'warning');
+            }
+        }
+
+        function toggleRecording() {
+            if (isRecording) {
+                recognition.stop();
+            } else {
+                startRecording();
+            }
+        }
+
+        function startRecording() {
+            try {
+                recognition.start();
+            } catch (error) {
+                console.error('Error starting recording:', error);
+                showAlert('Ձայնագրությունը չի կարող սկսվել', 'danger');
+            }
+        }
+
+        function stopRecording() {
+            isRecording = false;
+            document.getElementById('recordButtonText').textContent = 'Սկսել ձայնագրությունը';
+            document.getElementById('recordButton').classList.remove('btn-danger');
+            document.getElementById('recordButton').classList.add('btn-success');
+            document.getElementById('recordingStatus').style.display = 'none';
+            
+            if (recordingInterval) {
+                clearInterval(recordingInterval);
+                recordingInterval = null;
+            }
+        }
+
+        function updateRecordingTime() {
+            if (recordingInterval) {
+                clearInterval(recordingInterval);
+            }
+            recordingInterval = setInterval(() => {
+                if (recordingStartTime) {
+                    const currentTime = new Date();
+                    const elapsedTime = Math.floor((currentTime - recordingStartTime) / 1000);
+                    const minutes = Math.floor(elapsedTime / 60);
+                    const seconds = elapsedTime % 60;
+                    document.getElementById('recordingTime').textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                }
+            }, 1000);
+        }
+
+        // File Upload Functions
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) {
+                return;
+            }
+
+            // Ստուգել ֆայլի տեսակը
+            if (!file.type.startsWith('audio/')) {
+                showAlert('Խնդրում ենք ընտրել ձայնային ֆայլ', 'warning');
+                return;
+            }
+
+            // Ցուցադրել վերբեռնման կարգավիճակը
+            document.getElementById('uploadStatus').style.display = 'block';
+            
+            // Ստեղծել FormData օբյեկտ
+            const formData = new FormData();
+            formData.append('audio', file);
+
+            // Ուղարկել ֆայլը սերվերին
+            fetch('/record_audio', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('uploadStatus').style.display = 'none';
+                
+                if (data.success) {
+                    // Տեքստը ցուցադրել textarea-ում
+                    document.getElementById('armenianText').value = data.text;
+                    showAlert('Ձայնագրությունը հաջողությամբ վերածվեց տեքստի', 'success');
+                } else {
+                    showAlert(data.error || 'Սխալ ձայնագրությունը մշակելիս', 'danger');
+                }
+            })
+            .catch(error => {
+                document.getElementById('uploadStatus').style.display = 'none';
+                console.error('Error uploading file:', error);
+                showAlert('Սխալ ֆայլը վերբեռնելիս', 'danger');
+            });
+
+            // Մաքրել input-ը
+            event.target.value = '';
+        }
+
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/hide FAB based on scroll position
+        window.addEventListener('scroll', function() {
+            const fab = document.querySelector('.fab');
+            if (window.scrollY > 300) {
+                fab.style.opacity = '1';
+                fab.style.transform = 'scale(1)';
+            } else {
+                fab.style.opacity = '0';
+                fab.style.transform = 'scale(0)';
+            }
+        });
+
+        // Initialize FAB state
+        document.addEventListener('DOMContentLoaded', function() {
+            const fab = document.querySelector('.fab');
+            fab.style.opacity = '0';
+            fab.style.transform = 'scale(0)';
+            fab.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+        });
+    </script>
+</body>
+</html>
